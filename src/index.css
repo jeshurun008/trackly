@@ -1,0 +1,143 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Light palette: "Stark Newspaper" (high contrast) */
+    --background: 0 0% 100%;           /* bg */
+    --foreground: 220 8% 6%;           /* text */
+
+    --card: 220 6% 98%;                /* surface */
+    --card-foreground: var(--foreground);
+
+    --popover: 220 6% 98%;
+    --popover-foreground: var(--foreground);
+
+    --primary: 244 75% 59%;
+    --primary-foreground: 0 0% 100%;
+
+    --muted: 220 14% 94%;              /* muted */
+    --muted-foreground: 220 10% 46%;
+
+    --mid: 220 8% 45%;                 /* mid */
+    --dark: 220 10% 12%;               /* dark */
+
+    --border: 220 10% 92%;             /* border */
+    --input: var(--border);
+    --ring: 244 75% 59%;
+
+    --radius: 1rem;
+
+    /* Stat card pastels (kept) */
+    --tile-mint: 152 60% 94%;
+    --tile-mint-fg: 152 50% 28%;
+    --tile-violet: 260 90% 95%;
+    --tile-violet-fg: 260 60% 38%;
+    --tile-sky: 210 95% 94%;
+    --tile-sky-fg: 217 70% 38%;
+    --tile-rose: 350 90% 95%;
+    --tile-rose-fg: 350 65% 42%;
+    --tile-amber: 38 95% 92%;
+    --tile-amber-fg: 30 70% 38%;
+
+    --sidebar-background: var(--card);
+    --sidebar-foreground: var(--mid);
+    --sidebar-primary: var(--primary);
+    --sidebar-primary-foreground: var(--primary-foreground);
+    --sidebar-accent: var(--card);
+    --sidebar-accent-foreground: var(--mid);
+    --sidebar-border: var(--border);
+    --sidebar-ring: var(--ring);
+
+    --shadow-sm: 0 1px 2px hsl(220 30% 20% / 0.04);
+    --shadow-md: 0 6px 20px -6px hsl(220 30% 20% / 0.08);
+    --shadow-lg: 0 28px 64px -20px hsl(244 75% 30% / 0.20);
+  }
+
+  .dark {
+    /* Dark palette: 'Charcoal & Chalk' */
+    --background: 220 8% 6%;        /* bg */
+    --foreground: 220 20% 96%;      /* chalk text */
+
+    --card: 220 12% 10%;             /* surface */
+    --card-foreground: var(--foreground);
+
+    --popover: 220 12% 10%;
+    --popover-foreground: var(--foreground);
+
+    --primary: 244 80% 68%;
+    --primary-foreground: 224 32% 8%;
+
+    --muted: 220 18% 16%;            /* muted dark */
+    --muted-foreground: 220 10% 65%;
+
+    --mid: 220 14% 30%;
+    --dim: 220 14% 24%;
+    --chalk: 40 12% 95%;             /* warm cream */
+
+    --border: 220 14% 18%;
+    --input: var(--border);
+    --ring: 244 80% 68%;
+
+    --sidebar-background: 220 12% 8%;
+    --sidebar-foreground: 220 20% 90%;
+    --sidebar-primary: var(--primary);
+    --sidebar-primary-foreground: var(--primary-foreground);
+    --sidebar-accent: 220 14% 14%;
+    --sidebar-accent-foreground: var(--foreground);
+    --sidebar-border: var(--border);
+    --sidebar-ring: var(--ring);
+
+    /* Dark mode stat tile colors */
+    --tile-mint: 152 34% 18%;
+    --tile-mint-fg: 152 45% 86%;
+    --tile-violet: 260 30% 18%;
+    --tile-violet-fg: 260 48% 90%;
+    --tile-sky: 210 30% 18%;
+    --tile-sky-fg: 210 50% 92%;
+    --tile-rose: 350 28% 18%;
+    --tile-rose-fg: 350 50% 92%;
+    --tile-amber: 38 28% 20%;
+    --tile-amber-fg: 38 52% 92%;
+  }
+}
+
+@layer base {
+  * { @apply border-border; }
+  html, body, #root { @apply h-full; }
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Inter', ui-sans-serif, system-ui, sans-serif;
+    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+    -webkit-font-smoothing: antialiased;
+    transition: background-color 200ms ease, color 200ms ease;
+  }
+  h1, h2, h3, h4 {
+    font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+    letter-spacing: -0.02em;
+  }
+}
+
+@layer components {
+  .surface-card {
+    @apply bg-card border border-border rounded-2xl;
+    box-shadow: var(--shadow-md);
+    transition: background-color 220ms ease, color 220ms ease, box-shadow 220ms ease, border-color 220ms ease;
+  }
+  .stat-tile {
+    @apply rounded-2xl p-5 relative overflow-hidden;
+    background-image:
+      linear-gradient(135deg, hsl(var(--tile-bg)) 0%, hsl(var(--tile-bg) / 0.6) 100%);
+  }
+  .stat-tile::after {
+    content: '';
+    @apply absolute -right-6 -bottom-6 w-24 h-24 rounded-full opacity-40;
+    background: radial-gradient(circle, hsl(var(--tile-fg) / 0.15), transparent 70%);
+  }
+  .row-hover {
+    @apply transition-colors hover:bg-muted/50;
+  }
+}
