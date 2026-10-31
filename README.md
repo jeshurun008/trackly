@@ -43,7 +43,7 @@ A modern time tracking and project management application built with React and T
 1. Clone the repository:
 
 ```bash
-git clone https://github.com/yourusername/trackly.git
+git clone https://github.com/jeshurun008/trackly.git
 cd trackly
 ```
 
